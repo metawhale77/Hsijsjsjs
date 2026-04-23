@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meta Whale Official</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+        
+        body, html {
+            margin: 0; padding: 0;
+            background-color: #000;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        /* Video Background Simulation */
+        .bg-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%),
+                        url('https://images.unsplash.com/photo-1518467166778-b88f373ffec7?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 40%;
+            transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+            z-index: -1;
+        }
+
+        .dark-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.6) 100%);
+        }
+
+        /* Glass UI */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Logo Pulse like Video */
+        .whale-logo {
+            width: 100px; height: 100px;
+            border-radius: 30px;
+            border: 1px solid rgba(64, 192, 224, 0.3);
+            background: rgba(64, 192, 224, 0.05);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 20px rgba(64, 192, 224, 0.1);
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(64, 192, 224, 0.2); border-color: rgba(64, 192, 224, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(64, 192, 224, 0.5); border-color: rgba(64, 192, 224, 0.7); }
+        }
+
+        /* Sections */
+        section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .content-transition {
+            transition: all 0.8s ease-out;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .active .content-transition {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-blue {
+            background: #1e69ff;
+            box-shadow: 0 10px 25px rgba(30, 105, 255, 0.3);
+        }
+
+        /* Scroll Line */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.5;
+        }
+        .line { width: 1px; height: 60px; background: linear-gradient(to bottom, white, transparent); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container" id="bg">
+        <div class="dark-overlay"></div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 flex justify-end items-center p-6 gap-6">
+        <span class="text-xs font-semibold opacity-70">EN</span>
+        <button class="text-xs glass-nav px-5 py-2.5 rounded-full font-semibold">Connect wallet</button>
+        <div class="w-11 h-11 glass-nav rounded-xl flex items-center justify-center">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </div>
+    </nav>
+
+    <div id="main-slider">
+        <section id="s1" class="active">
+            <div class="scroll-indicator">
+                <span class="text-[10px] tracking-[0.4em]">SCROLL</span>
+                <div class="line"></div>
+            </div>
+        </section>
+
+        <section id="s2">
+            <div class="content-transition text-center">
+                <h1 class="text-5xl md:text-7xl font-semibold mb-6">Meta Whale</h1>
+                <div class="whale-logo mx-auto mb-10">
+                    <i data-lucide="waves" class="text-[#40C0E0] w-12 h-12"></i>
+                </div>
+                <p class="text-sm opacity-60 max-w-xs mx-auto mb-10 leading-relaxed">
+                    An ecosystem uniting games and virtual reality. Explore new formats of digital interaction.
+                </p>
+                <div class="flex flex-col gap-4 w-full max-w-[280px] mx-auto">
+                    <button class="btn-blue py-4 rounded-2xl font-bold flex items-center justify-center gap-2">
+                        Get started <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button class="glass-nav py-4 rounded-2xl font-bold">Learn more</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="s3">
+            <div class="content-transition w-full max-w-sm space-y-12 pl-4">
+                <div class="flex items-center gap-6">
+                    <div class="w-14 h-14 glass-nav rounded-full flex items-center justify-center">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold">2 260 201</h2>
+                        <p class="text-[10px] opacity-40 tracking-[0.2em] font-bold uppercase">Participants</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="w-14 h-14 glass-nav rounded-full flex items-center justify-center">
+                        <i data-lucide="user-plus" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold">17 813+</h2>
+                        <p class="text-[10px] opacity-40 tracking-[0.2em] font-bold uppercase">New users per month</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="w-14 h-14 glass-nav rounded-full flex items-center justify-center">
+                        <i data-lucide="database" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-[#40C0E0]">3 726 270 970 DAI</h2>
+                        <p class="text-[10px] opacity-40 tracking-[0.2em] font-bold uppercase">Turnover</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        let current = 0;
+        const sections = document.querySelectorAll('section');
+        const bg = document.getElementById('bg');
+        let busy = false;
+
+        function update(dir) {
+            if(busy) return;
+            
+            if(dir === 'down' && current < 2) current++;
+            else if(dir === 'up' && current > 0) current--;
+            else return;
+
+            busy = true;
+            sections.forEach(s => s.classList.remove('active'));
+            sections[current].classList.add('active');
+
+            // Move background like video
+            if(current === 0) bg.style.transform = 'translateY(0) scale(1)';
+            if(current === 1) bg.style.transform = 'translateY(-5%) scale(1.05)';
+            if(current === 2) bg.style.transform = 'translateY(-20%) scale(1.1)';
+
+            setTimeout(() => { busy = false; }, 1200);
+        }
+
+        window.addEventListener('wheel', e => update(e.deltaY > 0 ? 'down' : 'up'));
+        
+        let touchY = 0;
+        window.addEventListener('touchstart', e => touchY = e.touches[0].clientY);
+        window.addEventListener('touchend', e => {
+            let delta = touchY - e.changedTouches[0].clientY;
+            if(Math.abs(delta) > 50) update(delta > 0 ? 'down' : 'up');
+        });
+    </script>
+</body>
+</html>
